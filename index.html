@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Londono Infrastruktūros Plėtra | Analitinė Apžvalga</title>
+    <style>
+        /* Baziniai kintamieji ir atstatymas (Reset) */
+        :root {
+            --color-primary: #111827;
+            --color-secondary: #374151;
+            --color-accent: #2563eb;
+            --color-accent-hover: #1d4ed8;
+            --color-bg: #f9fafb;
+            --color-surface: #ffffff;
+            --color-border: #d1d5db;
+            --color-text: #1f2937;
+            --color-text-light: #6b7280;
+            
+            --spacing-sm: 0.5rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 4rem;
+            --spacing-xxl: 6rem;
+            
+            --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--color-text);
+            background-color: var(--color-bg);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Tipografija */
+        h1, h2, h3 {
+            color: var(--color-primary);
+            line-height: 1.2;
+            margin-bottom: var(--spacing-md);
+            font-weight: 600;
+        }
+
+        h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+        h2 { font-size: clamp(2rem, 4vw, 2.5rem); text-align: center; margin-bottom: var(--spacing-xl); }
+        h3 { font-size: 1.25rem; }
+        
+        p { margin-bottom: var(--spacing-md); color: var(--color-secondary); }
+
+        /* Konteineris */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+        }
+
+        /* Navigacija */
+        header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: var(--spacing-lg) 0;
+            z-index: 10;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #ffffff;
+            font-size: 1.25rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--spacing-lg);
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            transition: opacity 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Sekcija */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            background-color: var(--color-primary);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Londono panoramos nuotrauka iš Unsplash su tamsiu gradientu skaitymui */
+            background: linear-gradient(rgba(17, 24, 39, 0.8), rgba(17, 24, 39, 0.7)), 
+                        url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: #ffffff;
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            color: #ffffff;
+        }
+
+        .hero-content p {
+            color: #e5e7eb;
+            font-size: 1.125rem;
+            margin-bottom: var(--spacing-lg);
+            max-width: 600px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--color-accent);
+            color: #ffffff;
+            padding: 0.875rem 2rem;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--color-accent-hover);
+        }
+
+        /* Informacijos sekcija (Grid) */
+        .insights {
+            padding: var(--spacing-xxl) 0;
+            background-color: var(--color-surface);
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-xl);
+        }
+
+        .card {
+            padding: var(--spacing-lg);
+            border: 1px solid var(--color-border);
+            background-color: var(--color-surface);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-icon {
+            display: block;
+            font-size: 2rem;
+            margin-bottom: var(--spacing-md);
+            color: var(--color-accent);
+        }
+
+        /* Kontaktų sekcija */
+        .contact {
+            padding: var(--spacing-xxl) 0;
+            background-color: var(--color-bg);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--color-surface);
+            padding: var(--spacing-xl);
+            border: 1px solid var(--color-border);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: var(--spacing-sm);
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: var(--color-primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--color-border);
+            background-color: var(--color-bg);
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--color-text);
+            border-radius: 0; /* Griežta forma, jokių apvalinimų */
+            transition: border-color 0.2s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-accent);
+            background-color: var(--color-surface);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+        }
+
+        /* Poraštė */
+        footer {
+            background-color: var(--color-primary);
+            color: #9ca3af;
+            padding: var(--spacing-xl) 0;
+            text-align: center;
+        }
+
+        .footer-nav {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-md);
+            flex-wrap: wrap;
+        }
+
+        .footer-nav a {
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 0.875rem;
+        }
+
+        .footer-nav a:hover {
+            color: #ffffff;
+        }
+
+        /* Responsyvumas */
+        @media (max-width: 768px) {
+            .nav-links { display: none; } /* Supaprastinta mobili versija */
+            
+            .hero-content {
+                text-align: center;
+            }
+            
+            .form-container {
+                padding: var(--spacing-lg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">Infrastruktūros Auditas</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#hero">Pradžia</a></li>
+                    <li><a href="#insights">Analizė</a></li>
+                    <li><a href="#contact">Užklausa</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Sekcija -->
+        <section id="hero" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Londono urbanistinė plėtra: Faktai ir prognozės</h1>
+                    <p>Konstruktyvus požiūris į megamiesčio infrastruktūros vystymą. Kritinė esamos situacijos analizė, orientuota į technologinę pažangą bei kokybinę statybų techninę priežiūrą.</p>
+                    <a href="#insights" class="btn">Susipažinti su duomenimis</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Informacijos sekcija -->
+        <section id="insights" class="insights">
+            <div class="container">
+                <h2>Strateginiai plėtros vertinimai</h2>
+                <div class="grid-3">
+                    
+                    <article class="card">
+                        <span class="card-icon">🏛️</span>
+                        <h3>Miesto Infrastruktūra</h3>
+                        <p>Dabartinis transporto mazgų ir inžinerinių tinklų atnaujinimas Londone reikalauja griežtos techninės kontrolės. Projektų įgyvendinimo vėlavimai atskleidžia sistemines planavimo spragas, kurias būtina optimizuoti ateities projektuose.</p>
+                    </article>
+
+                    <article class="card">
+                        <span class="card-icon">💼</span>
+                        <h3>Komercinė Aplinka</h3>
+                        <p>Verslo centrų statybos standartai kinta. Investuotojai reikalauja ne tik vizualinio patrauklumo, bet ir realaus pastatų energinio efektyvumo. Deklaruojami ESG rodikliai turi atitikti faktinę eksploatacinę realybę.</p>
+                    </article>
+
+                    <article class="card">
+                        <span class="card-icon">📈</span>
+                        <h3>Ateities Perspektyvos</h3>
+                        <p>Ilgalaikė vertė priklausys nuo tvarių medžiagų integravimo ir procesų skaitmenizavimo (BIM). Senstančios infrastruktūros renovacija reikalaus kompetentingos priežiūros, užtikrinant resursų tausojimą.</p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Kontaktų sekcija -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <h2>Projekto vertinimo užklausa</h2>
+                <div class="form-container">
+                    <form action="#" method="POST" onsubmit="event.preventDefault();">
+                        
+                        <div class="form-group">
+                            <label for="name">Vardas / Organizacija</label>
+                            <input type="text" id="name" name="name" class="form-control" required placeholder="Įveskite duomenis">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="type">Užklausos tipas</label>
+                            <select id="type" name="type" class="form-control" required>
+                                <option value="" disabled selected>Pasirinkite specifikaciją</option>
+                                <option value="audit">Techninis auditas</option>
+                                <option value="supervision">Statybų priežiūra</option>
+                                <option value="consulting">Inžinerinė konsultacija</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Objekto ar problemos aprašymas</label>
+                            <textarea id="message" name="message" class="form-control" required placeholder="Nurodykite konkrečius techninius parametrus arba dominančius klausimus"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-submit">Pateikti užklausą</button>
+                        
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <nav class="footer-nav">
+                <a href="#">Privatumo politika</a>
+                <a href="#">Terminai ir sąlygos</a>
+                <a href="#">Techniniai reglamentai</a>
+            </nav>
+            <p>&copy; 2026 Infrastruktūros Auditas. Visos teisės saugomos.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
